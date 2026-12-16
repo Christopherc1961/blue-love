@@ -1,3 +1,4 @@
+import { toIsoTimestamp } from "../pendo";
 import { authClient, authEnabled } from "./client";
 
 /** Normalized user shape used across the app, auth on or off. */
@@ -6,6 +7,10 @@ export type AppUser = {
   displayName: string | null;
   primaryEmail: string | null;
   profileImageUrl: string | null;
+  /** Whether the user verified their email address (Better Auth `emailVerified`). */
+  emailVerified: boolean;
+  /** When the account was created, as ISO 8601 (Better Auth `createdAt`), or null. */
+  createdAt: string | null;
   /** True when this is the sandbox/dev fallback (auth not configured). */
   isDevFallback: boolean;
 };
@@ -22,6 +27,8 @@ export const DEV_USER: AppUser = {
   displayName: "Dev User",
   primaryEmail: "dev@example.com",
   profileImageUrl: null,
+  emailVerified: false,
+  createdAt: null,
   isDevFallback: true,
 };
 
@@ -66,6 +73,8 @@ export function useCurrentUserState(): CurrentUserState {
           displayName: user.name ?? null,
           primaryEmail: user.email ?? null,
           profileImageUrl: user.image ?? null,
+          emailVerified: user.emailVerified ?? false,
+          createdAt: toIsoTimestamp(user.createdAt),
           isDevFallback: false,
         }
       : null,
