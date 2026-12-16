@@ -3,6 +3,8 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteShell } from "@/components/layout/site-shell";
 import { QueryProvider } from "@/components/query-provider";
+import { PendoIdentify } from "@/components/pendo-identify";
+import { PENDO_INITIALIZE_SCRIPT, PENDO_INSTALL_SNIPPET } from "@/lib/pendo";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
@@ -27,6 +29,7 @@ export const Route = createRootRoute({
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
+    scripts: [{ children: PENDO_INSTALL_SNIPPET }, { children: PENDO_INITIALIZE_SCRIPT }],
   }),
   component: Root,
 });
@@ -41,6 +44,7 @@ function Root() {
         <PreviewHostBridge />
         <AuthProvider>
           <QueryProvider>
+            <PendoIdentify />
             <SiteShell>
               <Outlet />
             </SiteShell>
